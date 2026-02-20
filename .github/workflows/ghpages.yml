@@ -1,0 +1,52 @@
+name: Build and Deploy F# SPA
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Kód letöltése
+      - uses: actions/checkout@v3
+
+      # 2. .NET SDK beállítása
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '7.0.x'
+
+      # 3. Függőségek restore
+      - name: Restore dependencies
+        run: dotnet restore
+
+      # 4. Build
+      - name: Build project
+        run: dotnet build --configuration Release
+
+      # 5. Publish (output mappa létrehozása)
+      - name: Publish project
+        run: |
+          dotnet publish -c Release -o output
+          # Ha nincs index.html, készítünk egy alap SPA-t
+          if [ ! -f output/index.html ]; then
+            echo '<!DOCTYPE html>
+<html lang="hu">
+<head><meta charset="UTF-8"><title>MyFSharpWebSPA</title></head>
+<body>
+<h1>My F# Web SPA Demo</h1>
+<p>A F# projekt sikeresen deploy-olva!</p>
+</body>
+</html>' > output/index.html
+          fi
+
+      # 6. Deploy a gh-pages branch-re
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          force_orphan: true
