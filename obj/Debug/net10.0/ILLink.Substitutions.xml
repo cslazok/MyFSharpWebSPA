@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linker>
+  <assembly fullname="MyFSharpWebSPA">
+    <resource name="FSharpSignatureData.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpSignatureCompressedData.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpSignatureDataB.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpSignatureCompressedDataB.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpOptimizationData.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpOptimizationCompressedData.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpOptimizationDataB.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpOptimizationCompressedDataB.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpOptimizationInfo.MyFSharpWebSPA" action="remove"></resource>
+    <resource name="FSharpSignatureInfo.MyFSharpWebSPA" action="remove"></resource>
+  </assembly>
+</linker>
