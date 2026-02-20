@@ -12,4 +12,4 @@ let main() =
     // Ha a gomb létezik, hozzárendelünk egy onclick eseményt
     if not (isNull btn) && not (isNull output) then
         btn.onclick <- fun _ ->
-            output.innerText <- "Hello F# SPA világ a gombnyomásra!"
+            output.innerText <- "Hello F# SPA világ a gombnyomásra!  vagy nem?"
